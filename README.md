@@ -6,10 +6,10 @@ Quatro páginas de captura e a página de obrigado do evento de 26 de janeiro de
 
 | Endereço | Modelo | Visual | Formulário no ActiveCampaign |
 | --- | --- | --- | --- |
-| `/transformacao` (também abre em `/`) | 1. Transformação profissional | Escuro, azul-marinho | 1121 |
-| `/autoridade` | 2. Promessa forte + autoridade | Claro, ondas | 1123 |
-| `/desafio` | 3. Curiosidade + desafio técnico | Escuro, preto | 1125 |
-| `/produtividade` | 4. Produtividade | Claro, circuito | 1127 |
+| `/transformacao` (também abre em `/`) | 1. Transformação profissional | Escuro, painel de um agente testando | 1121 |
+| `/autoridade` | 2. Promessa forte + autoridade | Claro, blocos (bento) | 1123 |
+| `/desafio` | 3. Curiosidade + desafio técnico | Preto, formulário dentro do terminal | 1125 |
+| `/produtividade` | 4. Produtividade | Claro, agenda do dia com e sem IA | 1127 |
 | `/obrigado` | Pesquisa do Respondi + grupo do WhatsApp | Escuro | |
 
 ## Formulário
@@ -23,7 +23,7 @@ O lead vê só e-mail e WhatsApp. Os outros campos vão ocultos para o ActiveCam
 | Medium (123) | `utm_medium` ou `sbnov26medium` |
 | Content (124) | `utm_content` ou `sbnov26content` |
 | Termo (121) | `utm_term` ou `sbnov26termo` |
-| ID (125) | sempre `MTQS6` |
+| ID (125) | sempre `MTQS2.0-6` |
 | DATA (126) | data do dia, horário de Brasília |
 | Nome completo | parâmetro `fullname`, se vier na URL |
 
@@ -37,7 +37,9 @@ Exemplo de link de anúncio: `/desafio?utm_source=meta&utm_medium=cpc&utm_campai
 | O quê | Arquivo |
 | --- | --- |
 | Data, links, ID e campos do ActiveCampaign, tempos da página de obrigado | `src/config.js` |
-| Títulos, botões, foto, tema e formulário de cada modelo | `src/modelos.js` |
+| Títulos, botões, foto do mentor, tema e formulário de cada modelo | `src/modelos.js` |
+| Topo de cada modelo | `src/componentes/Topos.jsx` |
+| Bloco do mentor (foto e currículo) | `src/componentes/Mentor.jsx` e `src/config.js` |
 | Conteúdo abaixo do topo | `src/componentes/Corpos.jsx` |
 | Fundos animados | `src/componentes/Fundo.jsx` |
 | Cores e layout | `src/app/globals.css` |
