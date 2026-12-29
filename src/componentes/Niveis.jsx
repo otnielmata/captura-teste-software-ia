@@ -18,9 +18,8 @@ export default function Niveis() {
 
   function escolher(i) {
     setEscolhido(i);
-    try {
-      sessionStorage.setItem('nivel-ia', `${i + 1} - ${niveis[i][1]}`); // segue junto com o lead
-    } catch {}
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'nivel_ia', nivel: i + 1 });
   }
 
   return (
