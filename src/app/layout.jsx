@@ -3,7 +3,10 @@ import './globals.css';
 import Script from 'next/script';
 import { evento } from '@/config';
 
+const dominio = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const metadata = {
+  metadataBase: new URL(dominio ? `https://${dominio}` : 'http://localhost:3000'),
   title: evento.nome,
   description: `Evento online e gratuito com Júlio de Lima. ${evento.dataCompleta}.`,
   openGraph: {
@@ -11,10 +14,11 @@ export const metadata = {
     description: `Evento online e gratuito com Júlio de Lima. ${evento.dataCompleta}.`,
     locale: 'pt_BR',
     type: 'website',
+    images: [{ url: '/compartilhar.jpg', width: 1200, height: 675 }],
   },
 };
 
-export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#2b0750' };
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#05071c' };
 
 export default function Layout({ children }) {
   const gtm = process.env.NEXT_PUBLIC_GTM_ID;

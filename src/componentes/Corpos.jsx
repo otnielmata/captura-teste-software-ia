@@ -1,4 +1,5 @@
 import { evento } from '@/config';
+import Fundo from './Fundo';
 import Niveis from './Niveis';
 
 function Lista({ itens, className = '' }) {
@@ -11,11 +12,35 @@ function Lista({ itens, className = '' }) {
   );
 }
 
-function Final({ destaque, complemento, botao, antes }) {
+const temas = [
+  ['Agentes de Inteligência Artificial.', 'M12 3v5m0 8v5M3 12h5m8 0h5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z'],
+  ['Skills e servidores MCP.', 'M4 5h16v5H4zM4 14h16v5H4zM8 7.5h.01M8 16.5h.01'],
+  ['Engenharia de contexto.', 'm12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5'],
+  ['Integração de ferramentas e processos de trabalho.', 'M6 3v6m0 0a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6M6 9v12M18 3v6'],
+  ['Novas estratégias de testes e automação.', 'M4 4h16v16H4zM8 12l3 3 5-6'],
+  ['AI Evaluation e testes de aplicações baseadas em IA.', 'M4 18a8 8 0 1 1 16 0M12 18l4-6M4 21h16'],
+];
+
+function Temas() {
+  return (
+    <ul className="temas">
+      {temas.map(([texto, d]) => (
+        <li key={texto}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={d} />
+          </svg>
+          {texto}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Final({ destaque, complemento, botao, fundo }) {
   return (
     <section className="final">
+      <Fundo tipo={fundo} />
       <div className="caixa">
-        {antes}
         <h2>{destaque}</h2>
         <div className="final-evento">
           <p>
@@ -32,7 +57,7 @@ function Final({ destaque, complemento, botao, antes }) {
   );
 }
 
-function Transformacao({ botaoFinal }) {
+function Transformacao({ botaoFinal, fundo }) {
   return (
     <>
       <section className="faixa">
@@ -41,7 +66,7 @@ function Transformacao({ botaoFinal }) {
             <h2>Existe uma grande diferença entre utilizar Inteligência Artificial e dominar sua aplicação profissional.</h2>
             <p>Talvez você já utilize IA para gerar cenários de testes, criar automações ou escrever códigos.</p>
           </div>
-          <div>
+          <div className="painel">
             <h3>Mas você sabe como:</h3>
             <Lista
               itens={[
@@ -56,7 +81,11 @@ function Transformacao({ botaoFinal }) {
         </div>
       </section>
       <section className="faixa clara">
-        <div className="caixa coluna">
+        <div className="caixa dupla apresenta">
+          <div className="cartaz">
+            <img src="/logo-branca.webp" alt="" width="720" height="524" loading="lazy" />
+          </div>
+          <div>
           <p>Foi pensando nessas possibilidades que criei o evento:</p>
           <h2>{evento.nome}</h2>
           <p>
@@ -68,18 +97,20 @@ function Transformacao({ botaoFinal }) {
             Você não precisa abandonar os conhecimentos que construiu ao longo da sua carreira. Precisa descobrir como
             potencializá-los.
           </p>
+          </div>
         </div>
       </section>
       <Final
         destaque="Seu conhecimento atual é o ponto de partida, não o limite."
         complemento="Evento online e gratuito com Júlio de Lima."
         botao={botaoFinal}
+        fundo={fundo}
       />
     </>
   );
 }
 
-function Autoridade({ botaoFinal, foto }) {
+function Autoridade({ botaoFinal, fundo }) {
   return (
     <>
       <section className="faixa clara">
@@ -98,25 +129,16 @@ function Autoridade({ botaoFinal, foto }) {
         </div>
       </section>
       <section className="faixa">
-        <div className="caixa dupla">
-          <h2>
+        <div className="caixa">
+          <h2 className="medida">
             Neste evento gratuito, Júlio de Lima compartilhará experiências e possibilidades práticas relacionadas a:
           </h2>
-          <Lista
-            itens={[
-              'Agentes de Inteligência Artificial.',
-              'Skills e servidores MCP.',
-              'Engenharia de contexto.',
-              'Integração de ferramentas e processos de trabalho.',
-              'Novas estratégias de testes e automação.',
-              'AI Evaluation e testes de aplicações baseadas em IA.',
-            ]}
-          />
+          <Temas />
         </div>
       </section>
       <section className="faixa forte">
-        <div className={`caixa ${foto ? 'dupla com-retrato' : 'coluna'}`}>
-          {foto && <img className="retrato" src={foto} alt="Júlio de Lima" loading="lazy" />}
+        <div className="caixa dupla quem">
+          <img src="/julio-microfone.webp" alt="Júlio de Lima com um microfone" loading="lazy" />
           <div>
             <h2>Aprenda com quem aplica Inteligência Artificial em projetos reais.</h2>
             <p>
@@ -134,12 +156,13 @@ function Autoridade({ botaoFinal, foto }) {
         destaque="Não espere que uma oportunidade profissional revele o conhecimento que está faltando."
         complemento="100% online e gratuito."
         botao={botaoFinal}
+        fundo={fundo}
       />
     </>
   );
 }
 
-function Desafio({ botaoFinal }) {
+function Desafio({ botaoFinal, fundo }) {
   return (
     <>
       <section className="faixa">
@@ -176,12 +199,13 @@ function Desafio({ botaoFinal }) {
         destaque="Talvez você já saiba utilizar Inteligência Artificial. Mas ainda existe muito mais para descobrir."
         complemento="Evento online e gratuito com Júlio de Lima."
         botao={botaoFinal}
+        fundo={fundo}
       />
     </>
   );
 }
 
-function Produtividade({ botaoFinal }) {
+function Produtividade({ botaoFinal, fundo }) {
   return (
     <>
       <section className="faixa">
@@ -234,6 +258,7 @@ function Produtividade({ botaoFinal }) {
         destaque="Você não precisa trabalhar mais para entregar melhores resultados. Precisa conhecer novas maneiras de trabalhar."
         complemento="Online e gratuito."
         botao={botaoFinal}
+        fundo={fundo}
       />
     </>
   );

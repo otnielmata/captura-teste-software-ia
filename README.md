@@ -4,34 +4,48 @@ Quatro páginas de captura e a página de obrigado do evento de 26 de janeiro de
 
 ## Páginas
 
-| Endereço | Modelo |
+| Endereço | Modelo | Visual | Formulário no ActiveCampaign |
+| --- | --- | --- | --- |
+| `/transformacao` (também abre em `/`) | 1. Transformação profissional | Escuro, azul-marinho | 1121 |
+| `/autoridade` | 2. Promessa forte + autoridade | Claro, ondas | 1123 |
+| `/desafio` | 3. Curiosidade + desafio técnico | Escuro, preto | 1125 |
+| `/produtividade` | 4. Produtividade | Claro, circuito | 1127 |
+| `/obrigado` | Pesquisa do Respondi + grupo do WhatsApp | Escuro | |
+
+## Formulário
+
+O lead vê só e-mail e WhatsApp. Os outros campos vão ocultos para o ActiveCampaign:
+
+| Campo | De onde vem |
 | --- | --- |
-| `/transformacao` (também abre em `/`) | 1. Transformação profissional + diferenciação no mercado |
-| `/autoridade` | 2. Promessa forte + autoridade + benefícios |
-| `/desafio` | 3. Curiosidade + contraste + desafio técnico |
-| `/produtividade` | 4. Produtividade + desejo profissional |
-| `/obrigado` | Pesquisa do Respondi + grupo do WhatsApp |
+| Source (120) | `utm_source` ou `sbnov26source` |
+| Campaing (122) | `utm_campaign` ou `sbnov26campaing` |
+| Medium (123) | `utm_medium` ou `sbnov26medium` |
+| Content (124) | `utm_content` ou `sbnov26content` |
+| Termo (121) | `utm_term` ou `sbnov26termo` |
+| ID (125) | sempre `MTQS6` |
+| DATA (126) | data do dia, horário de Brasília |
+| Nome completo | parâmetro `fullname`, se vier na URL |
 
-Nos anúncios, use a página com as UTMs: `/desafio?utm_source=meta&utm_campaign=evento-jan&utm_content=criativo-17`.
-As UTMs vão junto com o lead e também para a pesquisa.
+O WhatsApp é enviado com código do país, por exemplo `+5511912345678`.
+A página de obrigado só abre depois que o ActiveCampaign confirma o cadastro.
 
-## Antes de anunciar
-
-1. **Guardar os leads.** Cadastre `LEADS_WEBHOOK_URL` na Vercel. Sem ela, o lead chega à página de obrigado, mas os dados não são guardados. Para usar uma planilha do Google, siga `docs/google-sheets.gs`. Make, n8n, Zapier e CRMs com webhook também funcionam.
-2. **Foto do Júlio.** Crie a pasta `public/` na raiz e coloque a foto nela como `julio-de-lima.png` (de preferência com fundo transparente), `.webp` ou `.jpg`. Ela aparece sozinha nos modelos 1, 2 e 4.
-3. **Pixel e GA4.** Cadastre `NEXT_PUBLIC_GTM_ID`. Eventos enviados: `lead`, `pesquisa_iniciada`, `aviso_whatsapp` e `whatsapp`.
-4. **Política de privacidade.** Preencha `links.privacidade` em `src/config.js`.
-
-Depois de mudar uma variável na Vercel, publique de novo para ela valer.
+Exemplo de link de anúncio: `/desafio?utm_source=meta&utm_medium=cpc&utm_campaign=evento-jan&utm_content=video-1&utm_term=qa`
 
 ## Onde mudar cada coisa
 
 | O quê | Arquivo |
 | --- | --- |
-| Data, links e tempos da página de obrigado | `src/config.js` |
-| Títulos, subtítulos e botões | `src/modelos.js` |
+| Data, links, ID e campos do ActiveCampaign, tempos da página de obrigado | `src/config.js` |
+| Títulos, botões, foto, tema e formulário de cada modelo | `src/modelos.js` |
 | Conteúdo abaixo do topo | `src/componentes/Corpos.jsx` |
+| Fundos animados | `src/componentes/Fundo.jsx` |
 | Cores e layout | `src/app/globals.css` |
+| Logos e fotos | `public/` |
+
+## Pixel e GA4
+
+Cadastre `NEXT_PUBLIC_GTM_ID` na Vercel e publique de novo. Eventos enviados: `lead`, `nivel_ia`, `pesquisa_iniciada`, `aviso_whatsapp` e `whatsapp`.
 
 ## Como a página de obrigado leva ao WhatsApp
 
