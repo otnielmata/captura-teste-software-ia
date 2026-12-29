@@ -1,8 +1,21 @@
 // Tudo o que muda de um evento para o outro fica neste arquivo.
 export const evento = {
+  inicio: '2027-01-26T20:00:00-03:00', // usado na contagem regressiva
   nome: 'Teste de Software com IA: Além dos Prompts',
   dataCompleta: '26 de janeiro de 2027 | 20h | Horário de Brasília',
   dataCurta: '26 de janeiro | 20h | Horário de Brasília',
+};
+
+// Dados da página oficial da mentoria (mentoria.juliodelima.com.br).
+export const mentor = {
+  nome: 'Júlio de Lima',
+  papel: 'Mentor em Testes de Software',
+  credenciais: [
+    ['15 anos', 'de experiência em testes de software'],
+    ['Mestre', 'em Engenharia Elétrica e Computação, com foco em Inteligência Artificial, pelo Mackenzie'],
+    ['Manager', 'de engenharia de qualidade em uma empresa nos Estados Unidos'],
+    ['Quase 4 mil', 'alunos inscritos na Mentoria'],
+  ],
 };
 
 export const links = {
@@ -15,7 +28,7 @@ export const links = {
 // ActiveCampaign: cada modelo usa um formulário (veja `form` em modelos.js).
 export const activeCampaign = {
   endereco: 'https://ofsys.activehosted.com/proc.php',
-  id: 'MTQS6', // campo ID, igual em todos os modelos
+  id: 'MTQS2.0-6', // campo ID, igual em todos os modelos
   // Campos ocultos. Cada um aceita o parâmetro padrão (utm_...) ou o nome do campo no ActiveCampaign.
   campos: {
     120: ['utm_source', 'sbnov26source'],
