@@ -2,6 +2,10 @@
 export const modelos = {
   transformacao: {
     numero: 1,
+    form: { id: '1121', origem: 'db2169be-6ce2-9b40-a68a-4279ddb888b1' },
+    tema: 'escuro',
+    fundo: 'malha',
+    foto: '/julio-microfone.webp',
     chamada: 'EVENTO ONLINE E 100% GRATUITO',
     titulo:
       'Não seja apenas o profissional que utiliza Inteligência Artificial. Seja o profissional que sabe resolver problemas com ela.',
@@ -10,10 +14,13 @@ export const modelos = {
     botao: 'QUERO PARTICIPAR DO EVENTO GRATUITO',
     abaixoBotao: '100% online e gratuito. Participe de onde estiver.',
     botaoFinal: 'QUERO DAR O PRÓXIMO PASSO NA MINHA CARREIRA',
-    fotoNoTopo: true,
   },
   autoridade: {
     numero: 2,
+    form: { id: '1123', origem: 'bd771912-1d2b-43ea-82b4-b676354c9f55' },
+    tema: 'claro',
+    fundo: 'ondas',
+    foto: '/julio-sorriso.webp',
     chamada: 'EVENTO ONLINE E GRATUITO COM JÚLIO DE LIMA',
     titulo:
       'O próximo diferencial dos profissionais de testes de software não será saber utilizar IA, mas saber o que fazer com ela.',
@@ -25,6 +32,10 @@ export const modelos = {
   },
   desafio: {
     numero: 3,
+    form: { id: '1125', origem: 'd3d40b1b-6586-44bd-be03-0998af80f018' },
+    tema: 'escuro',
+    fundo: 'codigo',
+    foto: '/julio-blazer.webp',
     chamada: 'EVENTO ONLINE E 100% GRATUITO',
     titulo:
       'E se tudo o que você sabe sobre Inteligência Artificial for apenas uma pequena parte do que ela pode fazer pelo seu trabalho?',
@@ -37,6 +48,10 @@ export const modelos = {
   },
   produtividade: {
     numero: 4,
+    form: { id: '1127', origem: '46699d50-b56c-4a2e-8399-b6d2d2a5d7da' },
+    tema: 'claro',
+    fundo: 'circuito',
+    foto: '/julio-punho.webp',
     chamada: 'EVENTO ONLINE E 100% GRATUITO',
     titulo:
       'Imagine utilizar Inteligência Artificial para realizar atividades que hoje consomem boa parte do seu tempo de trabalho.',
@@ -45,7 +60,6 @@ export const modelos = {
     botao: 'QUERO APRENDER A TRABALHAR COM IA',
     abaixoBotao: 'Evento 100% online e gratuito.',
     botaoFinal: 'QUERO PARTICIPAR DO EVENTO GRATUITO',
-    fotoNoTopo: true,
   },
 };
 
