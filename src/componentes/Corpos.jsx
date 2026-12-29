@@ -1,5 +1,6 @@
 import { evento } from '@/config';
 import Fundo from './Fundo';
+import Mentor from './Mentor';
 import Niveis from './Niveis';
 
 function Lista({ itens, className = '' }) {
@@ -21,10 +22,19 @@ const temas = [
   ['AI Evaluation e testes de aplicações baseadas em IA.', 'M4 18a8 8 0 1 1 16 0M12 18l4-6M4 21h16'],
 ];
 
-function Temas() {
+const perguntas = [
+  ['Fazer a IA interagir diretamente com uma aplicação?', 'M4 4h16v12H4zM9 20h6M10 8l5 2.5-3 .8-1 2.7z'],
+  ['Conectar agentes de IA às ferramentas que utiliza no trabalho?', temas[3][1]],
+  ['Utilizar IA para investigar defeitos e identificar lacunas na cobertura dos testes?', 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 5 5M8 11h6'],
+  ['Avaliar a qualidade das automações produzidas pela própria IA?', temas[5][1]],
+  ['Testar aplicações baseadas em Inteligência Artificial?', temas[4][1]],
+];
+
+function Grade({ itens, className = '', titulo }) {
   return (
-    <ul className="temas">
-      {temas.map(([texto, d]) => (
+    <ul className={`temas ${className}`}>
+      {titulo && <li className="temas-titulo">{titulo}</li>}
+      {itens.map(([texto, d]) => (
         <li key={texto}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d={d} />
@@ -57,49 +67,29 @@ function Final({ destaque, complemento, botao, fundo }) {
   );
 }
 
-function Transformacao({ botaoFinal, fundo }) {
+function Transformacao({ botaoFinal, fundo, foto }) {
   return (
     <>
       <section className="faixa">
-        <div className="caixa dupla">
-          <div>
-            <h2>Existe uma grande diferença entre utilizar Inteligência Artificial e dominar sua aplicação profissional.</h2>
-            <p>Talvez você já utilize IA para gerar cenários de testes, criar automações ou escrever códigos.</p>
-          </div>
-          <div className="painel">
-            <h3>Mas você sabe como:</h3>
-            <Lista
-              itens={[
-                'Fazer a IA interagir diretamente com uma aplicação?',
-                'Conectar agentes de IA às ferramentas que utiliza no trabalho?',
-                'Utilizar IA para investigar defeitos e identificar lacunas na cobertura dos testes?',
-                'Avaliar a qualidade das automações produzidas pela própria IA?',
-                'Testar aplicações baseadas em Inteligência Artificial?',
-              ]}
-            />
-          </div>
+        <div className="caixa">
+          <h2 className="medida">Existe uma grande diferença entre utilizar Inteligência Artificial e dominar sua aplicação profissional.</h2>
+          <p>Talvez você já utilize IA para gerar cenários de testes, criar automações ou escrever códigos.</p>
+          <Grade itens={perguntas} titulo="Mas você sabe como:" className="perguntas" />
         </div>
       </section>
-      <section className="faixa clara">
-        <div className="caixa dupla apresenta">
-          <div className="cartaz">
-            <img src="/logo-branca.webp" alt="" width="720" height="524" loading="lazy" />
-          </div>
-          <div>
-          <p>Foi pensando nessas possibilidades que criei o evento:</p>
-          <h2>{evento.nome}</h2>
-          <p>
-            Um encontro em que vou compartilhar experiências práticas, novas tecnologias e possibilidades de aplicação da
-            Inteligência Artificial que vão muito além da criação de prompts.
-          </p>
-          <p>Não importa se você está começando a estudar IA ou se já utiliza essa tecnologia diariamente.</p>
-          <p>
-            Você não precisa abandonar os conhecimentos que construiu ao longo da sua carreira. Precisa descobrir como
-            potencializá-los.
-          </p>
-          </div>
-        </div>
-      </section>
+      <Mentor {...foto}>
+        <p>Foi pensando nessas possibilidades que criei o evento:</p>
+        <h2>{evento.nome}</h2>
+        <p>
+          Um encontro em que vou compartilhar experiências práticas, novas tecnologias e possibilidades de aplicação da
+          Inteligência Artificial que vão muito além da criação de prompts.
+        </p>
+        <p>Não importa se você está começando a estudar IA ou se já utiliza essa tecnologia diariamente.</p>
+        <p>
+          Você não precisa abandonar os conhecimentos que construiu ao longo da sua carreira. Precisa descobrir como
+          potencializá-los.
+        </p>
+      </Mentor>
       <Final
         destaque="Seu conhecimento atual é o ponto de partida, não o limite."
         complemento="Evento online e gratuito com Júlio de Lima."
@@ -110,7 +100,7 @@ function Transformacao({ botaoFinal, fundo }) {
   );
 }
 
-function Autoridade({ botaoFinal, fundo }) {
+function Autoridade({ botaoFinal, fundo, foto }) {
   return (
     <>
       <section className="faixa clara">
@@ -133,25 +123,20 @@ function Autoridade({ botaoFinal, fundo }) {
           <h2 className="medida">
             Neste evento gratuito, Júlio de Lima compartilhará experiências e possibilidades práticas relacionadas a:
           </h2>
-          <Temas />
+          <Grade itens={temas} />
         </div>
       </section>
-      <section className="faixa forte">
-        <div className="caixa dupla quem">
-          <img src="/julio-microfone.webp" alt="Júlio de Lima com um microfone" loading="lazy" />
-          <div>
-            <h2>Aprenda com quem aplica Inteligência Artificial em projetos reais.</h2>
-            <p>
-              Mais do que apresentar ferramentas, Júlio compartilhará conhecimentos adquiridos por meio de experiências,
-              experimentações e desafios profissionais.
-            </p>
-            <p>
-              Você não precisa conhecer todas as tecnologias de IA disponíveis no mercado. Precisa entender quais delas
-              podem fazer a diferença no seu trabalho.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Mentor {...foto}>
+        <h2>Aprenda com quem aplica Inteligência Artificial em projetos reais.</h2>
+        <p>
+          Mais do que apresentar ferramentas, Júlio compartilhará conhecimentos adquiridos por meio de experiências,
+          experimentações e desafios profissionais.
+        </p>
+        <p>
+          Você não precisa conhecer todas as tecnologias de IA disponíveis no mercado. Precisa entender quais delas podem
+          fazer a diferença no seu trabalho.
+        </p>
+      </Mentor>
       <Final
         destaque="Não espere que uma oportunidade profissional revele o conhecimento que está faltando."
         complemento="100% online e gratuito."
@@ -162,7 +147,7 @@ function Autoridade({ botaoFinal, fundo }) {
   );
 }
 
-function Desafio({ botaoFinal, fundo }) {
+function Desafio({ botaoFinal, fundo, foto }) {
   return (
     <>
       <section className="faixa">
@@ -173,7 +158,7 @@ function Desafio({ botaoFinal, fundo }) {
         </div>
       </section>
       <section className="faixa clara">
-        <div className="caixa dupla">
+        <div className="caixa">
           <h2>Agora, responda a estas três perguntas:</h2>
           <Lista
             className="grande"
@@ -185,16 +170,14 @@ function Desafio({ botaoFinal, fundo }) {
           />
         </div>
       </section>
-      <section className="faixa">
-        <div className="caixa coluna">
-          <h2>Esses são apenas alguns dos desafios que vão muito além da criação de prompts.</h2>
-          <p>E você não precisa ser especialista em Inteligência Artificial para começar a explorá-los.</p>
-          <p>
-            Neste evento gratuito, vou compartilhar experiências e novas possibilidades de aplicação da IA em testes e
-            qualidade de software.
-          </p>
-        </div>
-      </section>
+      <Mentor {...foto}>
+        <h2>Esses são apenas alguns dos desafios que vão muito além da criação de prompts.</h2>
+        <p>E você não precisa ser especialista em Inteligência Artificial para começar a explorá-los.</p>
+        <p>
+          Neste evento gratuito, vou compartilhar experiências e novas possibilidades de aplicação da IA em testes e
+          qualidade de software.
+        </p>
+      </Mentor>
       <Final
         destaque="Talvez você já saiba utilizar Inteligência Artificial. Mas ainda existe muito mais para descobrir."
         complemento="Evento online e gratuito com Júlio de Lima."
@@ -205,7 +188,7 @@ function Desafio({ botaoFinal, fundo }) {
   );
 }
 
-function Produtividade({ botaoFinal, fundo }) {
+function Produtividade({ botaoFinal, fundo, foto }) {
   return (
     <>
       <section className="faixa">
@@ -238,22 +221,18 @@ function Produtividade({ botaoFinal, fundo }) {
           </div>
         </div>
       </section>
-      <section className="faixa forte">
-        <div className="caixa dupla">
-          <h2>Mas será que preciso ser especialista em IA para começar?</h2>
-          <div>
-            <p className="nao">Não.</p>
-            <p>
-              Você também não precisa conhecer dezenas de ferramentas, dominar todas as tecnologias ou trabalhar
-              exclusivamente com automação de testes.
-            </p>
-            <p>
-              Neste evento, vou compartilhar experiências e possibilidades que podem ajudar você a entender por onde
-              começar ou como aprofundar os conhecimentos que já possui.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Mentor {...foto}>
+        <h2>Mas será que preciso ser especialista em IA para começar?</h2>
+        <p className="nao">Não.</p>
+        <p>
+          Você também não precisa conhecer dezenas de ferramentas, dominar todas as tecnologias ou trabalhar exclusivamente
+          com automação de testes.
+        </p>
+        <p>
+          Neste evento, vou compartilhar experiências e possibilidades que podem ajudar você a entender por onde começar ou
+          como aprofundar os conhecimentos que já possui.
+        </p>
+      </Mentor>
       <Final
         destaque="Você não precisa trabalhar mais para entregar melhores resultados. Precisa conhecer novas maneiras de trabalhar."
         complemento="Online e gratuito."
