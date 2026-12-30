@@ -57,3 +57,6 @@ export const obrigado = {
   segundosContagem: 20, // depois do aviso, abre o WhatsApp sozinho
   segundosPesquisaIniciada: 240, // quem começou a pesquisa vê o aviso, sem contagem
 };
+
+// Período da captação, usado nos relatórios.
+export const captacao = { inicio: '2027-01-01', fim: '2027-01-25' };
