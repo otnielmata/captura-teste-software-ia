@@ -6,11 +6,23 @@ Quatro páginas de captura e a página de obrigado do evento de 26 de janeiro de
 
 | Endereço | Modelo | Visual | Formulário no ActiveCampaign |
 | --- | --- | --- | --- |
-| `/transformacao` (também abre em `/`) | 1. Transformação profissional | Escuro, painel de um agente testando | 1121 |
-| `/autoridade` | 2. Promessa forte + autoridade | Claro, blocos (bento) | 1123 |
-| `/desafio` | 3. Curiosidade + desafio técnico | Preto, formulário dentro do terminal | 1125 |
-| `/produtividade` | 4. Produtividade | Claro, agenda do dia com e sem IA | 1127 |
+| `/tr` | 1. Transformação profissional | Escuro, painel de um agente testando | 1121 |
+| `/au` | 2. Promessa forte + autoridade | Claro, blocos (bento) | 1123 |
+| `/de` | 3. Curiosidade + desafio técnico | Preto, formulário dentro do terminal | 1125 |
+| `/pr` | 4. Produtividade | Claro, agenda do dia com e sem IA | 1127 |
 | `/obrigado` | Pesquisa do Respondi + grupo do WhatsApp | Escuro | |
+
+Os endereços por extenso (`/transformacao` etc.) redirecionam para as siglas, com os parâmetros.
+
+## Domínios
+
+| Endereço | O que faz |
+| --- | --- |
+| `eventos.mentoriaemtestescomia.com.br` | Abre `/tr` |
+| `bio.mentoriaemtestescomia.com.br` | Leva às capturas com `utm_source=org&utm_medium=&utm_campaign=insta-bio`. A cada acesso da mesma pessoa (cookie), abre o modelo seguinte: tr, au, de, pr |
+| `mentoriaemtestescomia.com.br` e `www` | Levam a `mentoria.juliodelima.com.br` |
+
+As regras ficam em `src/proxy.js` e os endereços em `src/config.js`.
 
 ## Formulário
 
@@ -30,7 +42,7 @@ O lead vê só e-mail e WhatsApp. Os outros campos vão ocultos para o ActiveCam
 O WhatsApp é enviado com código do país, por exemplo `+5511912345678`.
 A página de obrigado só abre depois que o ActiveCampaign confirma o cadastro.
 
-Exemplo de link de anúncio: `/desafio?utm_source=meta&utm_medium=cpc&utm_campaign=evento-jan&utm_content=video-1&utm_term=qa`
+Exemplo de link de anúncio: `/de?utm_source=meta&utm_medium=cpc&utm_campaign=evento-jan&utm_content=video-1&utm_term=qa`
 
 ## Onde mudar cada coisa
 
