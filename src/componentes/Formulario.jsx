@@ -50,19 +50,21 @@ export default function Formulario({ modelo }) {
     setEnviando(true);
     setFalha('');
     const busca = window.location.search;
+    // Só a origem do anúncio segue para a página de obrigado, nunca os dados do lead.
+    const destino = new URLSearchParams();
+    new URLSearchParams(busca).forEach((v, k) => {
+      if (/^(utm_|mtqs206|fbclid$|gclid$)/.test(k)) destino.set(k, v);
+    });
+    destino.set('modelo', modelo);
     try {
+      // O ActiveCampaign pode abrir o /obrigado sozinho, sem parâmetros. A página recupera daqui.
+      try {
+        sessionStorage.setItem('inscricao', destino);
+      } catch {}
       // Campo invisível: só robôs preenchem, e aí nada é enviado.
       if (!ref.current.elements.site.value) {
         await enviar(montarEnvio({ form, email: dados.email.trim(), telefone: internacional(dados.whatsapp), busca }));
       }
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'lead', modelo });
-      // Só a origem do anúncio segue para a página de obrigado, nunca os dados do lead.
-      const destino = new URLSearchParams();
-      new URLSearchParams(busca).forEach((v, k) => {
-        if (/^(utm_|mtqs206|fbclid$|gclid$)/.test(k)) destino.set(k, v);
-      });
-      destino.set('modelo', modelo);
       window.location.assign(`/obrigado?${destino}`);
     } catch (erro) {
       setFalha(erro.message);

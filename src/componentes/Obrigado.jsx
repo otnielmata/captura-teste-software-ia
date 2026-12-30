@@ -24,6 +24,19 @@ export default function Obrigado() {
     registrar('aviso_whatsapp', comContagem ? 'sem_resposta' : 'lembrete');
   }, []);
 
+  // Chegou de uma inscrição: registra o lead e devolve a origem do anúncio à URL.
+  // Precisa vir antes do Respondi, que lê a URL.
+  useEffect(() => {
+    try {
+      const inscricao = sessionStorage.getItem('inscricao');
+      if (!inscricao) return;
+      sessionStorage.removeItem('inscricao');
+      window.history.replaceState(window.history.state, '', `/obrigado?${inscricao}`);
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'lead', modelo: new URLSearchParams(inscricao).get('modelo') });
+    } catch {}
+  }, []);
+
   // Incorporação do Respondi. O script lê a URL da página e repassa as UTMs para a pesquisa.
   useEffect(() => {
     if (!document.querySelector('#respondi_src')) {
