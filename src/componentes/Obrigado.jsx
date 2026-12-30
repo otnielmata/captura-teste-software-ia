@@ -1,11 +1,17 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { avisar } from '@/acesso';
 import { links, obrigado as tempos } from '@/config';
+import { modelos } from '@/modelos';
+
+const relatorio = { lead: 'lead', pesquisa_iniciada: 'pesquisa', whatsapp: 'whatsapp' };
 
 function registrar(event, origem) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, origem });
+  const modelo = new URLSearchParams(window.location.search).get('modelo');
+  if (relatorio[event] && modelos[modelo]) avisar(relatorio[event], modelos[modelo].sigla);
 }
 
 export default function Obrigado() {
@@ -34,6 +40,8 @@ export default function Obrigado() {
       window.history.replaceState(window.history.state, '', `/obrigado?${inscricao}`);
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'lead', modelo: new URLSearchParams(inscricao).get('modelo') });
+      const { sigla } = modelos[new URLSearchParams(inscricao).get('modelo')];
+      avisar('lead', sigla);
     } catch {}
   }, []);
 

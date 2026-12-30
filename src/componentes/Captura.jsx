@@ -3,6 +3,7 @@ import { modelos } from '@/modelos';
 import BotaoFixo from './BotaoFixo';
 import { corpos } from './Corpos';
 import { topos } from './Topos';
+import Visita from './Visita';
 
 export default function Captura({ id }) {
   const m = modelos[id];
@@ -17,6 +18,7 @@ export default function Captura({ id }) {
         <div className="caixa">{evento.nome}</div>
       </footer>
       <BotaoFixo />
+      <Visita pagina={m.sigla} />
     </main>
   );
 }
