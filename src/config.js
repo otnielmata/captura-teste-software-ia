@@ -6,15 +6,15 @@ export const evento = {
   dataCurta: '26 de janeiro | 20h | Horário de Brasília',
 };
 
-// Dados da página oficial da mentoria (mentoria.juliodelima.com.br).
+// Dados confirmados pelo Otniel em 30/12/2026.
 export const mentor = {
   nome: 'Júlio de Lima',
   papel: 'Mentor em Testes de Software',
   credenciais: [
-    ['15 anos', 'de experiência em testes de software'],
+    ['17 anos', 'de experiência em testes de software'],
     ['Mestre', 'em Engenharia Elétrica e Computação, com foco em Inteligência Artificial, pelo Mackenzie'],
     ['Manager', 'de engenharia de qualidade em uma empresa nos Estados Unidos'],
-    ['Quase 4 mil', 'alunos inscritos na Mentoria'],
+    ['Mais de 4 mil', 'alunos já fizeram a Mentoria'],
   ],
 };
 
