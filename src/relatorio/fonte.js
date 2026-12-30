@@ -6,6 +6,7 @@ import { captacao as periodo } from '@/config';
 import { captacao, historico } from './calculo';
 
 const { RELATORIO_PLANILHA: endereco, RELATORIO_CHAVE: chave, RELATORIO_SENHA: senha } = process.env;
+export const temSenha = !!senha;
 export const configurado = !!(endereco && chave && senha);
 
 export async function planilha(acao, dados) {
@@ -47,4 +48,4 @@ const igual = (a, b) => {
 };
 export const passe = () => createHmac('sha256', senha).update('relatorio-v1').digest('hex');
 export const senhaCerta = (s) => igual(s, senha);
-export const liberado = async () => configurado && igual((await cookies()).get(COOKIE)?.value || '', passe());
+export const liberado = async () => temSenha && igual((await cookies()).get(COOKIE)?.value || '', passe());

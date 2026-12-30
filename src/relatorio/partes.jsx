@@ -61,11 +61,19 @@ export function Tela({ qual, titulo, sub, cada, filtro, children }) {
   }
 
   if (estado === 'senha') return <Entrada aoEntrar={() => { setEstado('carregando'); buscar(); }} />;
+  if (estado === 'semsenha') {
+    return (
+      <div className="porta">
+        <h1>Relatório bloqueado</h1>
+        <p>Cadastre a senha de acesso na Vercel, com o nome RELATORIO_SENHA, e publique de novo.</p>
+      </div>
+    );
+  }
   if (estado === 'configurar') {
     return (
       <div className="porta">
         <h1>Falta ligar o relatório à planilha</h1>
-        <p>Cadastre na Vercel RELATORIO_PLANILHA, RELATORIO_CHAVE e RELATORIO_SENHA. O passo a passo está em apps-script/LEIAME.md.</p>
+        <p>Cadastre na Vercel RELATORIO_PLANILHA e RELATORIO_CHAVE. O passo a passo está em apps-script/LEIAME.md.</p>
       </div>
     );
   }
@@ -87,8 +95,8 @@ export function Tela({ qual, titulo, sub, cada, filtro, children }) {
           </div>
         </div>
         <nav className="largura abas" aria-label="Relatórios">
-          <Link href="/relatorio" aria-current={qual === 'captacao' ? 'page' : undefined}>Captação</Link>
-          <Link href="/relatorio/perfil" aria-current={qual === 'perfil' ? 'page' : undefined}>Perfil que compra</Link>
+          <Link href="/relatorios" aria-current={qual === 'captacao' ? 'page' : undefined}>Captação</Link>
+          <Link href="/relatorios/perfil" aria-current={qual === 'perfil' ? 'page' : undefined}>Perfil que compra</Link>
         </nav>
       </header>
       <main className="largura">{dados ? children(dados) : estado !== 'carregando' && <p className="aviso">{estado}</p>}</main>
