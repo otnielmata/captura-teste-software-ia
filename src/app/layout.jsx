@@ -1,12 +1,10 @@
 import '@fontsource-variable/archivo/wdth.css';
 import './globals.css';
 import Script from 'next/script';
-import { evento } from '@/config';
-
-const dominio = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+import { dominios, evento } from '@/config';
 
 export const metadata = {
-  metadataBase: new URL(dominio ? `https://${dominio}` : 'http://localhost:3000'),
+  metadataBase: new URL(`https://${dominios.eventos}`),
   title: evento.nome,
   description: `Evento online e gratuito com Júlio de Lima. ${evento.dataCompleta}.`,
   openGraph: {
