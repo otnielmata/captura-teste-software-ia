@@ -6,6 +6,16 @@ export const evento = {
   dataCurta: '26 de janeiro | 20h | Horário de Brasília',
 };
 
+export const dominios = {
+  raiz: 'mentoriaemtestescomia.com.br', // leva ao site da Mentoria
+  mentoria: 'https://mentoria.juliodelima.com.br/',
+  eventos: 'eventos.mentoriaemtestescomia.com.br', // páginas de captura
+  bio: 'bio.mentoriaemtestescomia.com.br', // alterna entre os 4 modelos
+};
+
+// Parâmetros que o link da bio acrescenta.
+export const bio = { utm_source: 'org', utm_medium: '', utm_campaign: 'insta-bio' };
+
 // Dados confirmados pelo Otniel em 30/12/2026.
 export const mentor = {
   nome: 'Júlio de Lima',

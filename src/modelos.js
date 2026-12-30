@@ -1,6 +1,7 @@
 // Textos do topo de cada página. O restante de cada página está em componentes/Corpos.jsx.
 export const modelos = {
   transformacao: {
+    sigla: 'tr', // endereço da página
     numero: 1,
     form: { id: '1121', origem: '1003b3c9-50fd-4eae-ad9c-ac8ed2171d9d' },
     tema: 'escuro',
@@ -17,6 +18,7 @@ export const modelos = {
     botaoFinal: 'QUERO DAR O PRÓXIMO PASSO NA MINHA CARREIRA',
   },
   autoridade: {
+    sigla: 'au', // endereço da página
     numero: 2,
     form: { id: '1123', origem: '0330cc81-b9b4-45cd-ab3e-739464c6e33e' },
     tema: 'claro',
@@ -33,6 +35,7 @@ export const modelos = {
     botaoFinal: 'QUERO ME INSCREVER GRATUITAMENTE',
   },
   desafio: {
+    sigla: 'de', // endereço da página
     numero: 3,
     form: { id: '1125', origem: '234204df-8e73-4324-9992-4016caee6525' },
     tema: 'escuro',
@@ -50,6 +53,7 @@ export const modelos = {
     botaoFinal: 'QUERO AMPLIAR MEUS CONHECIMENTOS EM IA',
   },
   produtividade: {
+    sigla: 'pr', // endereço da página
     numero: 4,
     form: { id: '1127', origem: 'fbf9151e-3be8-403b-b499-14683dd20f53' },
     tema: 'claro',
@@ -67,4 +71,4 @@ export const modelos = {
   },
 };
 
-export const modeloPrincipal = 'transformacao'; // página que abre na raiz do domínio
+export const modeloPrincipal = 'transformacao'; // para onde vai quem abre a raiz do domínio
