@@ -1,6 +1,6 @@
 # Ligar os relatórios à planilha
 
-Os relatórios ficam em `/relatorio` (captação) e `/relatorio/perfil` (perfil que compra).
+Os relatórios ficam em `mentoriaemtestescomia.com.br/relatorios` (captação) e `/relatorios/perfil` (perfil que compra).
 O script lê a planilha dentro da sua conta do Google e entrega ao site só números, sem e-mail, telefone ou nome.
 
 1. Na planilha de leads, abra **Arquivo > Importar > Upload**, envie o arquivo dos alunos e escolha **Inserir novas páginas**. O script acha a guia pelas colunas `E-mail` e `Data da compra`.
