@@ -13,9 +13,27 @@ function ir(destino, busca) {
   return resposta;
 }
 
+function semAcento(caminho) {
+  try {
+    return decodeURIComponent(caminho).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  } catch {
+    return caminho;
+  }
+}
+
 export function proxy(req) {
   const host = (req.headers.get('host') || '').split(':')[0].toLowerCase();
   const { pathname, searchParams, origin } = req.nextUrl;
+
+  // Relatórios: ficam em /relatorios no domínio principal. Aceita com acento e no singular.
+  const relatorio = semAcento(pathname).match(/^\/relatorios?(\/perfil)?\/?$/i);
+  if (relatorio && host !== dominios.bio) {
+    const caminho = `/relatorios${(relatorio[1] || '').toLowerCase()}`;
+    const publicado = host.endsWith(dominios.raiz);
+    if (pathname !== caminho || (publicado && host !== dominios.raiz)) return ir(`${publicado ? `https://${dominios.raiz}` : origin}${caminho}`, new URLSearchParams());
+    return NextResponse.rewrite(new URL(caminho.replace('relatorios', 'relatorio'), req.url));
+  }
+  if (host === dominios.raiz && pathname.startsWith('/api/relatorio/')) return NextResponse.next();
 
   // Domínio sem subdomínio (e www): site da Mentoria.
   if (host === dominios.raiz || host === `www.${dominios.raiz}`) return ir(dominios.mentoria, searchParams);
