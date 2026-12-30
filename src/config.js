@@ -31,14 +31,14 @@ export const activeCampaign = {
   id: 'MTQS2.0-6', // campo ID, igual em todos os modelos
   // Campos ocultos. Cada um aceita o parâmetro padrão (utm_...) ou o nome do campo no ActiveCampaign.
   campos: {
-    120: ['utm_source', 'sbnov26source'],
-    122: ['utm_campaign', 'sbnov26campaing'],
-    124: ['utm_content', 'sbnov26content'],
-    123: ['utm_medium', 'sbnov26medium'],
-    121: ['utm_term', 'sbnov26termo'],
+    135: ['utm_source', 'mtqs206source'],
+    137: ['utm_campaign', 'mtqs206campaing'],
+    139: ['utm_content', 'mtqs206content'],
+    138: ['utm_medium', 'mtqs206medium'],
+    136: ['utm_term', 'mtqs206termo'],
   },
-  campoId: 125,
-  campoData: 126, // preenchido com a data do dia (horário de Brasília)
+  campoId: 140,
+  campoData: 141, // preenchido com a data do dia (horário de Brasília)
 };
 
 // Página de obrigado: como o lead é levado ao WhatsApp.
