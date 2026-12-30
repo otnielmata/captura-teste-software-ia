@@ -60,7 +60,7 @@ export default function Formulario({ modelo }) {
       // Só a origem do anúncio segue para a página de obrigado, nunca os dados do lead.
       const destino = new URLSearchParams();
       new URLSearchParams(busca).forEach((v, k) => {
-        if (/^(utm_|sbnov26|fbclid$|gclid$)/.test(k)) destino.set(k, v);
+        if (/^(utm_|mtqs206|fbclid$|gclid$)/.test(k)) destino.set(k, v);
       });
       destino.set('modelo', modelo);
       window.location.assign(`/obrigado?${destino}`);
