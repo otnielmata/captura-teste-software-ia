@@ -57,6 +57,10 @@ Exemplo de link de anúncio: `/de?utm_source=meta&utm_medium=cpc&utm_campaign=ev
 | Cores e layout | `src/app/globals.css` |
 | Logos e fotos | `public/` |
 
+## Relatórios
+
+`/relatorio` mostra a captação por origem e `/relatorio/perfil`, o perfil de quem compra. Os dois pedem senha. Instalação em `apps-script/LEIAME.md`; contas em `src/relatorio/calculo.js`.
+
 ## Pixel e GA4
 
 Cadastre `NEXT_PUBLIC_GTM_ID` na Vercel e publique de novo. Eventos enviados: `lead`, `nivel_ia`, `pesquisa_iniciada`, `aviso_whatsapp` e `whatsapp`.
