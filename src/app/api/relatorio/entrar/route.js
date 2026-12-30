@@ -1,8 +1,8 @@
 import { cookies } from 'next/headers';
-import { COOKIE, configurado, passe, senhaCerta } from '@/relatorio/fonte';
+import { COOKIE, passe, senhaCerta, temSenha } from '@/relatorio/fonte';
 
 export async function POST(req) {
-  if (!configurado) return Response.json({ erro: 'configurar' }, { status: 503 });
+  if (!temSenha) return Response.json({ erro: 'configurar' }, { status: 503 });
   const { senha } = await req.json().catch(() => ({}));
   await new Promise((r) => setTimeout(r, 600)); // atrasa quem tenta adivinhar
   if (!senha || !senhaCerta(senha)) return Response.json({ erro: 'senha' }, { status: 401 });
