@@ -20,7 +20,7 @@ Os endereços por extenso (`/transformacao` etc.) redirecionam para as siglas, c
 | --- | --- |
 | `eventos.mentoriaemtestescomia.com.br` | Abre `/tr` |
 | `bio.mentoriaemtestescomia.com.br` | Leva às capturas com `utm_source=org&utm_medium=&utm_campaign=insta-bio`. A cada acesso da mesma pessoa (cookie), abre o modelo seguinte: tr, au, de, pr |
-| `mentoriaemtestescomia.com.br` e `www` | Levam a `mentoria.juliodelima.com.br` |
+| `mentoriaemtestescomia.com.br` e `www` | Levam a `mentoria.juliodelima.com.br`, menos `/relatorios` |
 
 As regras ficam em `src/proxy.js` e os endereços em `src/config.js`.
 
@@ -59,7 +59,7 @@ Exemplo de link de anúncio: `/de?utm_source=meta&utm_medium=cpc&utm_campaign=ev
 
 ## Relatórios
 
-`/relatorio` mostra a captação por origem e `/relatorio/perfil`, o perfil de quem compra. Os dois pedem senha. Instalação em `apps-script/LEIAME.md`; contas em `src/relatorio/calculo.js`.
+`mentoriaemtestescomia.com.br/relatorios` mostra a captação por origem e `/relatorios/perfil`, o perfil de quem compra. Os dois pedem senha. Instalação em `apps-script/LEIAME.md`; contas em `src/relatorio/calculo.js`.
 
 ## Pixel e GA4
 
