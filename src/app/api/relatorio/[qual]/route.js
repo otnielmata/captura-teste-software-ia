@@ -1,11 +1,12 @@
-import { atual, configurado, liberado, perfil } from '@/relatorio/fonte';
+import { atual, configurado, liberado, perfil, temSenha } from '@/relatorio/fonte';
 
 export const maxDuration = 60;
 const sem = { 'cache-control': 'private, no-store' };
 
 export async function GET(_req, { params }) {
-  if (!configurado) return Response.json({ erro: 'configurar' }, { status: 503, headers: sem });
+  if (!temSenha) return Response.json({ erro: 'semsenha' }, { status: 503, headers: sem });
   if (!(await liberado())) return Response.json({ erro: 'senha' }, { status: 401, headers: sem });
+  if (!configurado) return Response.json({ erro: 'configurar' }, { status: 503, headers: sem });
   const { qual } = await params;
   const buscar = { captacao: atual, perfil }[qual];
   if (!buscar) return Response.json({ erro: 'não existe' }, { status: 404, headers: sem });
