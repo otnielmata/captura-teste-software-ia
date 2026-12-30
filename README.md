@@ -18,13 +18,13 @@ O lead vê só e-mail e WhatsApp. Os outros campos vão ocultos para o ActiveCam
 
 | Campo | De onde vem |
 | --- | --- |
-| Source (120) | `utm_source` ou `sbnov26source` |
-| Campaing (122) | `utm_campaign` ou `sbnov26campaing` |
-| Medium (123) | `utm_medium` ou `sbnov26medium` |
-| Content (124) | `utm_content` ou `sbnov26content` |
-| Termo (121) | `utm_term` ou `sbnov26termo` |
-| ID (125) | sempre `MTQS2.0-6` |
-| DATA (126) | data do dia, horário de Brasília |
+| Source (135) | `utm_source` ou `mtqs206source` |
+| Campaing (137) | `utm_campaign` ou `mtqs206campaing` |
+| Medium (138) | `utm_medium` ou `mtqs206medium` |
+| Content (139) | `utm_content` ou `mtqs206content` |
+| Termo (136) | `utm_term` ou `mtqs206termo` |
+| ID (140) | sempre `MTQS2.0-6` |
+| DATA (141) | data do dia, horário de Brasília |
 | Nome completo | parâmetro `fullname`, se vier na URL |
 
 O WhatsApp é enviado com código do país, por exemplo `+5511912345678`.
